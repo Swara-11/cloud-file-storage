@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AWS Cloud File Storage</title>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(to bottom, #87CEEB, #E0F7FF);
+        }
+
+        /* Floating clouds */
+        .cloud{
+            position: absolute;
+            background: white;
+            border-radius: 50px;
+            opacity: 0.8;
+        }
+
+        .cloud::before,
+        .cloud::after{
+            content: '';
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .cloud1{
+            width: 120px;
+            height: 60px;
+            top: 10%;
+            left: -150px;
+            animation: moveCloud 25s linear infinite;
+        }
+
+        .cloud1::before{
+            width: 60px;
+            height: 60px;
+            top: -30px;
+            left: 15px;
+        }
+
+        .cloud1::after{
+            width: 80px;
+            height: 80px;
+            top: -40px;
+            right: 15px;
+        }
+
+        .cloud2{
+            width: 150px;
+            height: 70px;
+            top: 30%;
+            left: -200px;
+            animation: moveCloud 35s linear infinite;
+        }
+
+        .cloud2::before{
+            width: 70px;
+            height: 70px;
+            top: -35px;
+            left: 20px;
+        }
+
+        .cloud2::after{
+            width: 90px;
+            height: 90px;
+            top: -45px;
+            right: 20px;
+        }
+
+        .cloud3{
+            width: 100px;
+            height: 50px;
+            bottom: 20%;
+            left: -120px;
+            animation: moveCloud 28s linear infinite;
+        }
+
+        .cloud3::before{
+            width: 50px;
+            height: 50px;
+            top: -25px;
+            left: 10px;
+        }
+
+        .cloud3::after{
+            width: 70px;
+            height: 70px;
+            top: -35px;
+            right: 10px;
+        }
+
+        @keyframes moveCloud{
+            from{
+                transform: translateX(0);
+            }
+            to{
+                transform: translateX(140vw);
+            }
+        }
+
+        /* Upload card */
+        .container{
+            position: relative;
+            z-index: 10;
+            background: rgba(255,255,255,0.95);
+            padding: 40px;
+            border-radius: 25px;
+            width: 420px;
+            text-align: center;
+            box-shadow: 0px 8px 25px rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        h1{
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        p{
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        input[type="file"]{
+            margin: 20px 0;
+            padding: 10px;
+        }
+
+        button{
+            background: linear-gradient(to right, #4facfe, #00c6fb);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover{
+            transform: scale(1.05);
+            background: linear-gradient(to right, #007bff, #00a2ff);
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Clouds -->
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <div class="cloud cloud3"></div>
+
+    <!-- Upload Card -->
+    <div class="container">
+
+        <h1>☁️ Cloud File Storage</h1>
+
+        <p>Upload your files safely to AWS S3</p>
+
+        <form action="/upload" method="POST" enctype="multipart/form-data">
+
+            <input type="file" name="file">
+
+            <br>
+
+            <button type="submit">Upload File 🚀</button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
+```
+
+
+
+
+
+
+
